@@ -1,0 +1,76 @@
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class LambdaStreamDemo {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        List<Integer> numbers = new ArrayList<>(Arrays.asList(1, 2, 3, 4, 5, 6));
+        List<String> names = new ArrayList<>(Arrays.asList("Alice", "Bob", "Charlie", "David", "Amanda"));
+
+        while (true) {
+            System.out.println("\n--- Lambda & Stream Operations Demo ---");
+            System.out.println("1. Display all names");
+            System.out.println("2. Display names starting with 'A'");
+            System.out.println("3. Display all numbers");
+            System.out.println("4. Display squares of numbers");
+            System.out.println("5. Sum of squares of even numbers");
+            System.out.println("6. Sort names alphabetically");
+            System.out.println("7. Exit");
+            System.out.print("Enter your choice: ");
+
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.println("All Names:");
+                    names.forEach(name -> System.out.println(name));
+                    break;
+
+                case 2:
+                    System.out.println("Names starting with 'A':");
+                    names.stream()
+                         .filter(name -> name.startsWith("A"))
+                         .forEach(System.out::println);
+                    break;
+
+                case 3:
+                    System.out.println("All Numbers:");
+                    numbers.forEach(n -> System.out.println(n));
+                    break;
+
+                case 4:
+                    System.out.println("Squares of Numbers:");
+                    List<Integer> squares = numbers.stream()
+                                                   .map(n -> n * n)
+                                                   .collect(Collectors.toList());
+                    System.out.println(squares);
+                    break;
+
+                case 5:
+                    int sumSquaresEven = numbers.stream()
+                                                .filter(n -> n % 2 == 0)
+                                                .map(n -> n * n)
+                                                .reduce(0, (a, b) -> a + b);
+                    System.out.println("Sum of squares of even numbers: " + sumSquaresEven);
+                    break;
+
+                case 6:
+                    System.out.println("Names sorted alphabetically:");
+                    names.stream()
+                         .sorted()
+                         .forEach(System.out::println);
+                    break;
+
+                case 7:
+                    System.out.println("Exiting...");
+                    sc.close();
+                    System.exit(0);
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+        }
+    }
+}
